@@ -25,7 +25,7 @@ svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentCol
 #top{top:10px;left:10px;right:10px;display:flex;justify-content:space-between;pointer-events:none;position:absolute}
 #top>.bar{position:static;display:flex;pointer-events:auto}#top button{padding:0 10px}
 #lvl{touch-action:none;cursor:ew-resize}#mag{font-weight:700;font-size:16px;min-width:96px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#hint{left:50%;transform:translateX(-50%);bottom:136px;width:min(360px,calc(100% - 32px));padding:12px 16px;text-align:center}
+#hint{left:50%;transform:translateX(-50%);bottom:172px;width:min(360px,calc(100% - 32px));padding:12px 16px;text-align:center}
 #hint p{margin:0 0 8px}#hint div{display:flex;gap:8px}#hint button{flex:1;border:1px solid var(--line)}
 #hint button.go,.go{background:var(--hot)!important;color:#fff;border-color:var(--hot)!important;font-weight:700}
 </style>
@@ -38,26 +38,41 @@ svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentCol
 
 <style>
 #dock{left:50%;transform:translateX(-50%);bottom:12px;width:min(440px,calc(100% - 20px));padding:6px 10px 8px}
-#sz{display:flex;align-items:center;gap:10px;height:44px}
-#sz output{width:58px;text-align:right;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
-#tools{display:flex;gap:2px}#tools #swatch{flex:none;width:44px}#tools button{flex:1;padding:0;font-size:13px;line-height:1.2;min-height:54px;white-space:nowrap;letter-spacing:-.04em}
+#sz,#oz{display:flex;align-items:center;gap:10px;height:40px}#sz span,#oz span{width:42px;font-size:14px}
+#sz output,#oz output{width:50px;text-align:right;font-size:14px;color:var(--sub);font-variant-numeric:tabular-nums}
+#tools{display:flex;gap:2px}#tools #swatch{flex:none;width:44px}#tools button{flex:1;padding:0;min-width:0;font-size:12px;line-height:1.2;min-height:54px;white-space:nowrap;letter-spacing:-.04em}
 #tools button[aria-pressed=true]{background:var(--ink);color:#fff}
-input:disabled{opacity:.35}#selbar{left:50%;transform:translateX(-50%);bottom:136px;width:min(440px,calc(100% - 20px));padding:8px;text-align:center;font-size:14px}#selbar p{margin:2px 0}#selbar div{display:flex;gap:6px}#selbar button{flex:1;padding:0 4px;border:1px solid var(--line);margin-top:6px;white-space:nowrap}
+input:disabled{opacity:.35}#selbar{left:50%;transform:translateX(-50%);bottom:172px;width:min(440px,calc(100% - 20px));padding:8px;text-align:center;font-size:14px}#selbar p{margin:2px 0}#selbar div{display:flex;gap:6px}#selbar button{flex:1;padding:0 4px;border:1px solid var(--line);margin-top:6px;white-space:nowrap}
 #swatch i{display:block;width:30px;height:30px;border-radius:50%;margin:auto;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink)}
 input[type=range]{appearance:none;-webkit-appearance:none;flex:1;height:44px;background:none;margin:0;touch-action:none}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--line)}
 input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 1px var(--ink)}
 input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:3px solid #fff}
-#ring{position:absolute;left:50%;top:45%;border:2px solid var(--ink);border-radius:50%;box-shadow:0 0 0 2px #fff;transform:translate(-50%,-50%);pointer-events:none}
+#ring{position:absolute;left:50%;top:45%;border:2px solid var(--ink);border-radius:50%;box-shadow:0 0 0 2px #fff;transform:translate(-50%,-50%);pointer-events:none;z-index:5;border-width:1.5px;box-shadow:0 0 0 1.5px #fff,inset 0 0 0 1.5px #fffa}
+#ring.pen{border-color:#1b1c2059;box-shadow:0 0 0 1px #fff8}
+/* 中心の十字 */
+#ring::before{content:"";position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);background:linear-gradient(var(--ink),var(--ink)) center/14px 1.5px no-repeat,linear-gradient(var(--ink),var(--ink)) center/1.5px 14px no-repeat,linear-gradient(#fff,#fff) center/16px 3.5px no-repeat,linear-gradient(#fff,#fff) center/3.5px 16px no-repeat}
+#ring i{position:absolute;z-index:-1;inset:0;border-radius:50%}#ring.down i{opacity:0}
+/* 筆＝やわらかいにじみ、マーカー＝実際の色と透明度、消しゴム＝点線 */
+#ring.brush i{background:radial-gradient(circle,var(--c) 0,var(--c) 22%,transparent 72%);opacity:.55}#ring.brush.down i{opacity:0}
+#ring.brush{border-color:#1b1c2088}#ring.marker i{background:var(--c);opacity:var(--a)}#ring.marker.down i{opacity:0}
+#ring.eraser{border-style:dashed;border-width:2px}#ring.eraser i{background:#fff9}
 .bar{touch-action:manipulation}.pop{touch-action:pan-y;overscroll-behavior:contain;padding:12px;max-height:calc(100% - 90px);overflow-y:auto;-webkit-overflow-scrolling:touch}
-#pCol{left:50%;transform:translateX(-50%);bottom:140px;width:min(440px,calc(100% - 20px))}
+#pCol{left:50%;transform:translateX(-50%);bottom:172px;width:min(440px,calc(100% - 20px));max-height:calc(100% - 236px)}
+#sv{position:relative;height:140px;margin-top:10px;border-radius:12px;border:1px solid #0003;touch-action:none;cursor:crosshair;background:linear-gradient(to top,#000,#0000) border-box,linear-gradient(to right,#fff,var(--h,red)) border-box}
+#sv:focus-visible{outline:3px solid #2b6fd6;outline-offset:1px}
+#sv i{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink);pointer-events:none}
+#hue::-webkit-slider-runnable-track{height:16px;border-radius:8px;background:linear-gradient(to right,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
+#hue::-moz-range-track{height:16px;border-radius:8px;background:linear-gradient(to right,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
+#hue::-webkit-slider-thumb{margin-top:-5px}
+#now{width:30px;height:30px;border-radius:50%;border:1px solid #0003;flex:none}
 #sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
-#sw button{padding:4px;min-width:0}#sw i{display:block;width:100%;max-width:34px;aspect-ratio:1;border-radius:50%;margin:auto;border:1px solid #0003}
-#sw button[aria-pressed=true] i{outline:3px solid var(--ink);outline-offset:2px}
+#top5{gap:6px;margin-bottom:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}#top5 span{font-size:13px;color:var(--sub);white-space:nowrap}#top5>button{flex:none;font-size:14px;padding:0 10px}
+#rec{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}#rec button:disabled{opacity:1}#rec button:disabled i{border:1.5px dashed #b9bcc4}
+#sw button,#rec button{padding:4px;min-width:0}#sw i,#rec i{display:block;width:100%;max-width:34px;aspect-ratio:1;border-radius:50%;margin:auto;border:1px solid #0003}
+#sw button[aria-pressed=true] i,#rec button[aria-pressed=true] i{outline:3px solid var(--ink);outline-offset:2px}
 .row{display:flex;align-items:center;gap:10px}.row>button{flex:1;border:1px solid var(--line)}
-#own{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-height:44px;border:1px solid var(--line);border-radius:12px}
-#own input{width:30px;height:30px;padding:0;border:0;background:none}
 #pMag{top:66px;left:50%;transform:translateX(-50%);width:min(280px,calc(100% - 20px));padding:6px}
 #pMag button,.wk{display:block;width:100%;text-align:left}
 #pWorks{top:66px;left:10px;width:min(340px,calc(100% - 20px))}
@@ -70,25 +85,27 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #st{font-size:13px;color:var(--sub);margin:10px 4px 0}.row+.row{margin-top:8px}
 #toast{left:50%;transform:translateX(-50%);top:70px;padding:8px 16px;background:var(--ink);color:#fff;pointer-events:none;max-width:calc(100% - 32px)}
 </style>
-<div id="ring" hidden></div>
+<div id="ring" hidden><i></i></div>
 <div id="selbar" class="bar" hidden><p id="selmsg"></p><div><button id="dup">複製</button><button id="front">最前面</button><button id="rm">削除</button><button id="done" class="go">完了</button></div></div>
 <div id="pMag" class="bar pop" hidden><button id="mAll">絵の全体を見る</button><button id="mLast">最後に描いた場所へ</button><button id="mDive">いちばん奥まで潜る</button><button id="mOne">今の場所のまま1倍に戻す</button></div>
-<div id="pCol" class="bar pop" hidden><div id="sw"></div>
- <div class="row"><span>濃さ</span><input id="op" type="range" min="5" max="100" value="100" aria-label="濃さ"><output id="opv">100%</output></div>
- <div class="row"><label id="own">好きな色<input id="ci" type="color" value="#1b1c20"></label><button id="pick">画面から拾う</button></div></div>
+<div id="pCol" class="bar pop" hidden><div class="row" id="top5"><span>最近</span><div id="rec" role="group" aria-label="最近使った色"></div><button id="pick" aria-label="スポイト：画面から色を拾う">スポイト</button></div><div id="sw"></div>
+ <div id="sv" tabindex="0" role="application" aria-label="色の鮮やかさと明るさ。なぞるか矢印キーで選ぶ"><i></i></div>
+ <div class="row"><i id="now"></i><input id="hue" type="range" min="0" max="359" aria-label="色あい"></div></div>
 <div id="pWorks" class="bar pop" hidden><h1>無限キャンバス</h1><label for="nm">この作品の名前</label><input id="nm" maxlength="40" autocomplete="off">
  <button id="nw" class="go" style="width:100%">新しい白紙</button><div id="list"></div>
  <div class="row"><button id="png">画像で保存</button><button id="exp">作品を書き出す</button></div>
  <div class="row"><button id="imp">書き出した作品を読み込む</button></div><input id="fi" type="file" accept=".json,application/json" hidden>
  <p id="st"></p></div>
 <div id="dock" class="bar"><div id="sz"><span>太さ</span><input id="size" type="range" min="0" max="100" aria-label="太さ"><output id="szv"></output></div>
+ <div id="oz"><span>透明度</span><input id="op" type="range" min="0" max="95" aria-label="透明度"><output id="opv"></output></div>
  <div id="tools">
  <button data-t="pen"><svg viewBox="0 0 24 24"><path d="m4 20 1-5L16 4l4 4L9 19zM13 7l4 4"/></svg>ペン</button>
  <button data-t="brush"><svg viewBox="0 0 24 24"><path d="M20 4 10 13l2 2zM10 13c-4 0-3 5-7 6 4 2 9 1 9-4"/></svg>筆</button>
  <button data-t="marker"><svg viewBox="0 0 24 24"><path d="m8 13 8-9 4 4-9 8zM8 13l-2 5 5-2M4 21h16"/></svg>マーカー</button>
  <button data-t="eraser"><svg viewBox="0 0 24 24"><path d="m4 15 9-10 7 6-8 9H8zM9 10l7 6"/></svg>消しゴム</button>
  <button data-t="select"><svg viewBox="0 0 24 24"><path d="M6 3l12 9-6 1-3 6z"/></svg>選ぶ</button>
- <button id="swatch" aria-label="色と濃さ"><i></i></button></div></div>
+ <button data-t="hand"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>移動</button>
+ <button id="swatch" aria-label="色を選ぶ"><i></i></button></div></div>
 <div id="toast" class="bar" role="status" hidden></div>
 
 <script>
@@ -151,7 +168,14 @@ function plan(s,c){
     if(d*f>D)return null;if(d*f<-D)return{cover:1,s};
     o.idx=idx;o.near=near;o.d=d}
   return o}
-function paint(k,o){const s=o.s;
+const tmp=document.createElement('canvas'),tg=tmp.getContext('2d');
+function paintSoft(k,o){ // 太さの変わる半透明の線：別の紙に濃く描いてから、まとめて薄く重ねる
+  const s=o.s,m=k.getTransform(),cw=k.canvas.width,ch=k.canvas.height,lim=v=>clamp(v,-1e6,1e6);if(tmp.width!==cw||tmp.height!==ch){tmp.width=cw;tmp.height=ch}
+  let x0=1/0,y0=1/0,x1=-1/0,y1=-1/0;for(const i of[0,2])for(const j of[1,3]){const x=lim((s.b[i]-o.cx)*o.f+W/2),y=lim((s.b[j]-o.cy)*o.f+H/2),X=m.a*x+m.c*y+m.e,Y=m.b*x+m.d*y+m.f;x0=Math.min(x0,X);x1=Math.max(x1,X);y0=Math.min(y0,Y);y1=Math.max(y1,Y)}
+  x0=Math.max(0,Math.floor(x0)-2);y0=Math.max(0,Math.floor(y0)-2);x1=Math.min(cw,Math.ceil(x1)+2);y1=Math.min(ch,Math.ceil(y1)+2);if(x1<=x0||y1<=y0)return;
+  tg.setTransform(1,0,0,1,0,0);tg.clearRect(x0,y0,x1-x0,y1-y0);tg.setTransform(m);paint(tg,{...o,s:{...s,a:1}});
+  k.save();k.setTransform(1,0,0,1,0,0);k.globalAlpha=s.a;k.globalCompositeOperation='source-over';k.drawImage(tmp,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);k.restore()}
+function paint(k,o){const s=o.s;if(s.q&&s.a<1&&!s.er&&!o.cover&&!o.idx&&o.f>=.3)return paintSoft(k,o);
   k.globalCompositeOperation=s.er?'destination-out':'source-over';k.globalAlpha=s.er?1:s.a;k.strokeStyle=k.fillStyle=s.c;
   if(o.cover){k.fillRect(W/2-D,H/2-D,2*D,2*D);return}
   const{cx,cy,f}=o,Q=s.Q,X=x=>(x-cx)*f+W/2,Y=y=>(y-cy)*f+H/2;
@@ -258,6 +282,7 @@ const buttons=()=>{$('undo').disabled=!undos.length;$('redo').disabled=!redos.le
 let loadNo=0;
 async function open(w,fresh){const no=++loadNo;saveCam();cancelAnimationFrame(fly);fly=0;work=w;chunks=new Map();cur=null;undos=[];redos=[];live=null;buttons();rebuild();
   put('last',w.id);$('hint').hidden=w.id!=='sample';
+  if(fresh){cam={x:0n,y:0n,e:52,z:0,r:0};redraw();draw();return} // 白紙はすぐ描き始められるように、待たずに位置を決める
   if(!fresh){for(const c of await all('c/'+w.id+'/'))if(no===loadNo&&!chunks.has(c.id))chunks.set(c.id,mk({id:c.id,w:w.id,s:decAll(c.s),d:c.d}));if(no!==loadNo)return;rebuild()}
   const c=await get('cam/'+w.id);if(no!==loadNo)return;cam=c?norm({x:BigInt(c.x),y:BigInt(c.y),e:c.e,z:c.z,r:c.r||0}):strokes.length?fit(strokes.filter(s=>w.id!=='sample'||s.z===0)):{x:0n,y:0n,e:52,z:0,r:0};redraw();draw();
   if(remote&&!fresh)await pull(no,!c&&!strokes.length)}
@@ -284,7 +309,8 @@ const undo=()=>step(undos,redos,true),redo=()=>step(redos,undos,false);
 /* ── 選んで動かす（Inkpad風：二本指で拡大縮小と回転） ── */
 let sel=new Set,G=null,lasso=null;const BL='#2b6fd6';
 function pickNone(){sel=new Set;G=null;lasso=null;selUi()}
-function selUi(){$('selbar').hidden=tool!=='select';const n=sel.size;$('selmsg').textContent=n?'二本指で拡大・縮小・回転、一本指で移動':'線をタップするか、囲んで選びます';for(const i of['dup','front','rm','done'])$(i).hidden=!n}
+function selUi(){$('selbar').hidden=tool!=='select';const n=sel.size;$('selmsg').textContent=n?'二本指で拡大・縮小・回転、一本指で移動':'線をタップするか、囲んで選びます';for(const i of['dup','front','rm','done'])$(i).hidden=!n;opUi()}
+function opUi(){const s=tool==='select'&&[...sel].find(s=>!s.er),a=s?s.a:T[tool].a,v=Math.round((1-a)*100);$('op').disabled=tool==='eraser'||tool==='hand'||tool==='select'&&!s;$('op').value=v;$('opv').textContent=v+'%'}
 const pos=s=>[diff(s.x,s.e,cam.x,cam.e,cam.z),diff(s.y,s.e,cam.y,cam.e,cam.z),P(2,cam.z-s.z)]; // 中心からの位置と倍率
 function bounds(){let l=[...sel];if(l.some(s=>!s.er))l=l.filter(s=>!s.er);if(!l.length)return null;let b=[1/0,1/0,-1/0,-1/0];
   const c=Math.cos(cam.r),n=Math.sin(cam.r);for(const s of l){const[x,y,f]=pos(s),q=s.p,w=s.r*f;for(let i=0;i<q.length;i+=2){const u=x+q[i]*f,v=y+q[i+1]*f,X=u*c-v*n,Y=u*n+v*c;if(X-w<b[0])b[0]=X-w;if(X+w>b[2])b[2]=X+w;if(Y-w<b[1])b[1]=Y-w;if(Y+w>b[3])b[3]=Y+w}}return[b[0]-12,b[1]-12,b[2]+12,b[3]+12]}
@@ -316,25 +342,49 @@ function drawSel(){view(g);g.globalAlpha=1;g.globalCompositeOperation='source-ov
 $('dup').onclick=()=>{const q=copy(cam),p=move(copy(cam),...rot(28,28)),l=[...sel].sort((a,b)=>a.t-b.t).map(s=>alloc(remake(morph(s,q,1,0,p),{t:nt()})));edit([],l);sel=new Set(l);redraw()};
 $('front').onclick=()=>{const d=[...sel].sort((a,b)=>a.t-b.t),l=d.map(s=>remake(s,{t:nt()},s.ch));edit(d,l);sel=new Set(l);redraw()};
 const rmSel=()=>{if(!sel.size)return;edit([...sel],[]);pickNone();redraw()};$('rm').onclick=rmSel;$('done').onclick=()=>{pickNone();ask()};
-function paintSel(c){const d=[...sel].filter(s=>!s.er&&s.c!==c);if(!d.length)return;const l=d.map(s=>remake(s,{c},s.ch)),k=new Set(d);edit(d,l);sel=new Set([...[...sel].filter(s=>!k.has(s)),...l]);redraw()}
+function paintSel(v){const d=[...sel].filter(s=>!s.er&&Object.keys(v).some(k=>s[k]!==v[k]));if(!d.length)return;if(v.c)used(v.c);const l=d.map(s=>remake(s,v,s.ch)),k=new Set(d);edit(d,l);sel=new Set([...[...sel].filter(s=>!k.has(s)),...l]);redraw()}
 
 /* ── 道具 ── */
-const T={pen:{w:6,a:1},brush:{w:18,a:1},marker:{w:30,a:.35},eraser:{w:36,a:1},select:{w:6,a:1}};let tool='pen',color='#1b1c20',picking=false;
+const T={pen:{w:6,a:1},brush:{w:18,a:1},marker:{w:30,a:.35},eraser:{w:36,a:1},select:{w:6,a:1},hand:{w:6,a:1}};let tool='pen',color='#1b1c20',picking=false;
 const COL=['#1b1c20','#6b6e78','#b9bcc4','#ffffff','#7a4a2b','#c98a55','#f2c9a1','#f7e6c8','#d8262c','#f0662b','#f8b51e','#fbe44d','#3f9b46','#8cc84b','#1aa6a0','#8adbe0','#1e4fa3','#3d8ee0','#a7d0f5','#5a3a9a','#a06ad0','#e0529c','#f6a8c4','#101c42'];
 $('sw').innerHTML=COL.map(c=>`<button data-c="${c}" aria-label="色 ${c}"><i style="background:${c}"></i></button>`).join('');
 const toPx=v=>Math.round(P(2,v/100*8.3)*10)/10,fromPx=p=>L2(p)/8.3*100;
 function ui(){document.querySelectorAll('#tools [data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===tool));
-  document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===color));
-  const t=T[tool];$('size').value=fromPx(t.w);$('szv').textContent=(t.w<10?t.w:Math.round(t.w))+' px';$('op').value=t.a*100;$('opv').textContent=Math.round(t.a*100)+'%';
-  $('op').disabled=tool==='eraser'||tool==='select';$('size').disabled=tool==='select';selUi();$('swatch').firstChild.style.background=color;$('ci').value=color;
+  document.querySelectorAll('#sw button,#rec button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===color));
+  const t=T[tool];$('size').value=fromPx(t.w);$('szv').textContent=(t.w<10?t.w:Math.round(t.w))+' px';
+  $('size').disabled=tool==='select'||tool==='hand';selUi();$('swatch').firstChild.style.background=color;pickUi();
   try{localStorage.setItem('mugen-ui',JSON.stringify({T,tool,color}))}catch{}}
 try{const u=JSON.parse(localStorage.getItem('mugen-ui'));if(u){for(const k in T)if(u.T?.[k])Object.assign(T[k],u.T[k]);if(T[u.tool])tool=u.tool;if(/^#[0-9a-f]{6}$/i.test(u.color))color=u.color}}catch{}
-const setColor=c=>{color=c;if(tool==='select'&&sel.size)paintSel(c);else if(tool==='eraser'||tool==='select')tool='pen';ui();ask()};
+// 色の選択：hsv = 色あい(0-360)・鮮やかさ・明るさ
+let hsv=[0,0,0];
+// 最近使った色：実際に描くか塗り替えた色だけを、新しい順に5つ
+let recent=[];try{const v=JSON.parse(localStorage.getItem('mugen-recent'));if(Array.isArray(v))recent=v.filter(c=>/^#[0-9a-f]{6}$/i.test(c)).slice(0,5)}catch{}
+function drawRec(){$('rec').innerHTML=[0,1,2,3,4].map(i=>{const c=recent[i];return c?`<button data-c="${c}" aria-label="最近使った色 ${c}" aria-pressed="${c===color}"><i style="background:${c}"></i></button>`:'<button disabled aria-label="まだ色がありません"><i></i></button>'}).join('')}
+function used(c){if(recent[0]===c)return;recent=[c,...recent.filter(v=>v!==c)].slice(0,5);try{localStorage.setItem('mugen-recent',JSON.stringify(recent))}catch{}drawRec()}
+drawRec();
+function toHex([h,s,v]){const f=n=>{const k=(n+h/60)%6;return Math.round(255*(v-v*s*Math.max(0,Math.min(k,4-k,1)))).toString(16).padStart(2,'0')};return'#'+f(5)+f(3)+f(1)}
+function toHsv(c){const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)/255),v=Math.max(r,g,b),d=v-Math.min(r,g,b);
+  return[d?60*(v===r?((g-b)/d+6)%6:v===g?(b-r)/d+2:(r-g)/d+4):hsv[0],v?d/v:0,v]}
+function pickUi(){if(toHex(hsv)!==color)hsv=toHsv(color);const[h,s,v]=hsv,k=$('sv').firstChild;$('sv').style.setProperty('--h',`hsl(${h} 100% 50%)`);k.style.left=s*100+'%';k.style.top=(1-v)*100+'%';k.style.background=$('now').style.background=color;$('hue').value=h}
+const setHsv=(v,end)=>{hsv=v;const c=toHex(v);if(end)setColor(c);else{color=c;ui()}};
+{const b=$('sv');let on=false;const at=(e,end)=>{const r=b.getBoundingClientRect();setHsv([hsv[0],clamp((e.clientX-r.left)/r.width,0,1),1-clamp((e.clientY-r.top)/r.height,0,1)],end)};
+  b.onpointerdown=e=>{on=true;b.setPointerCapture(e.pointerId);at(e)};b.onpointermove=e=>{if(on)at(e)};b.onpointerup=e=>{if(on){on=false;at(e,true)}};b.onpointercancel=()=>{if(on){on=false;setHsv(hsv,true)}};
+  b.onkeydown=e=>{const d={ArrowLeft:[-.05,0],ArrowRight:[.05,0],ArrowUp:[0,.05],ArrowDown:[0,-.05]}[e.key];if(d){e.preventDefault();setHsv([hsv[0],clamp(hsv[1]+d[0],0,1),clamp(hsv[2]+d[1],0,1)],true)}}}
+// 黒・白・灰色のまま色あいを動かしたら、色が見えるように鮮やかにする
+$('hue').oninput=e=>{let[,s,v]=hsv;if(s<.05||v<.15){s=.8;v=.9}setHsv([+e.target.value,s,v])};$('hue').onchange=()=>setHsv(hsv,true);
+const setColor=c=>{color=c;if(tool==='select'&&sel.size)paintSel({c});else if(tool==='eraser'||tool==='select'||tool==='hand')tool='pen';ui();ask()};
 $('tools').onclick=e=>{const b=e.target.closest('[data-t]');if(b){setTool(b.dataset.t)}};
-function setTool(t){if(t!==tool)pickNone();tool=t;picking=false;if(t==='select')$('hint').hidden=true;ui();ask()}
-$('sw').onclick=e=>{const b=e.target.closest('button');if(b)setColor(b.dataset.c)};$('ci').onchange=e=>setColor(e.target.value);
-let ringT=0;$('size').oninput=e=>{T[tool].w=toPx(+e.target.value);ui();const r=$('ring');r.hidden=false;r.style.width=r.style.height=T[tool].w+'px';clearTimeout(ringT);ringT=setTimeout(()=>r.hidden=true,700)};
-$('op').oninput=e=>{T[tool].a=e.target.value/100;ui()};
+function setTool(t){if(t!==tool)pickNone();tool=t;picking=false;if(t==='select')$('hint').hidden=true;ui();ask();cursor()}
+$('sw').onclick=$('rec').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.c)setColor(b.dataset.c)};
+// 太さの丸：マウスなら今いる位置に、指なら画面の中央に出す
+let ringT=0,ms=null,sizing=false;
+function ring(x,y){const r=$('ring'),w=T[tool].w;r.hidden=false;r.className=tool+(mode==='draw'?' down':'');r.style.setProperty('--c',color);r.style.setProperty('--a',T[tool].a);r.style.width=r.style.height=w+3+'px';r.style.left=x;r.style.top=y}
+function cursor(){if(sizing)return;const ok=ms&&ms.on&&tool!=='select'&&tool!=='hand'&&!picking&&!space&&(mode===''||mode==='draw');cv.style.cursor=ok?'none':tool==='select'?'default':tool==='hand'||mode==='pan'||space?(mode==='pan'?'grabbing':'grab'):'';if(ok){clearTimeout(ringT);ringT=0;ring(ms.x+'px',ms.y+'px')}else if(!ringT)$('ring').hidden=true}
+addEventListener('pointermove',e=>{ms=e.pointerType==='touch'?null:{x:e.clientX,y:e.clientY,on:e.target===cv,b:e.buttons};if(sizing&&ms&&ms.b)ring(ms.x+'px',ms.y+'px');else cursor()},{capture:true,passive:true});
+addEventListener('pointerdown',e=>{if(e.pointerType==='touch')ms=null;else if(ms)ms.b=e.buttons;cursor()},true);for(const n of['pointerdown','pointerup','pointercancel'])addEventListener(n,()=>cursor());
+document.documentElement.addEventListener('pointerleave',()=>{ms=null;cursor()});
+$('size').oninput=e=>{sizing=true;T[tool].w=toPx(+e.target.value);ui();if(ms&&ms.b)ring(ms.x+'px',ms.y+'px');else ring('50%','45%');clearTimeout(ringT);ringT=setTimeout(()=>{ringT=0;sizing=false;cursor()},700)};
+$('op').oninput=e=>{if(tool==='select'){$('opv').textContent=e.target.value+'%';return}T[tool].a=(100-e.target.value)/100;ui()};$('op').onchange=e=>{if(tool==='select')paintSel({a:(100-e.target.value)/100})};
 $('pick').onclick=()=>{picking=true;pop();toast('拾いたい色に触れてください')};
 const pops=['pMag','pCol','pWorks'];function pop(id){for(const p of pops)$(p).hidden=p!==id||!$(p).hidden}
 $('mag').onclick=()=>pop('pMag');$('swatch').onclick=()=>pop('pCol');$('bWorks').onclick=()=>{draw();pop('pWorks')};
@@ -370,12 +420,12 @@ $('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)ret
 const ptr=new Map();let mode='',pen=false,space=false,tap=null,lx=0,ly=0,lt=0,lw=0,tick=0;
 const xy=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
 function begin(e){const[x,y]=xy(e),t=T[tool],o=at(x,y);nt();
-  live={t:tick,x:o.x,y:o.y,e:o.e,z:cam.z,w:t.w,c:color,a:t.a,er:tool==='eraser',p:[0,0],q:null,ox:x,oy:y};lx=ly=0;lt=e.timeStamp;lw=e.pointerType==='pen'?15+85*e.pressure:30;if(tool==='brush'&&t.a===1)live.q=[Math.round(lw)];ask()}
-function extend(e,end){const[a,b]=xy(e),s=live,[x,y]=rot(a-s.ox,b-s.oy),k=end?1:.65,nx=lx+(x-lx)*k,ny=ly+(y-ly)*k,d=Math.hypot(nx-lx,ny-ly);if(d<(end?.3:1.2))return;
+  live={t:tick,x:o.x,y:o.y,e:o.e,z:cam.z,w:t.w,c:color,a:t.a,er:tool==='eraser',p:[0,0],q:null,ox:x,oy:y,ex:x,ey:y,far:0};lx=ly=0;lt=e.timeStamp;lw=e.pointerType==='pen'?15+85*e.pressure:30;if(tool==='brush')live.q=[Math.round(lw)];ask()}
+function extend(e,end){const s=live,[a,b]=end===2?[s.ex,s.ey]:xy(e);s.ex=a;s.ey=b;s.far=Math.max(s.far,Math.hypot(a-s.ox,b-s.oy));const[x,y]=rot(a-s.ox,b-s.oy),k=end?1:.65,nx=lx+(x-lx)*k,ny=ly+(y-ly)*k,d=Math.hypot(nx-lx,ny-ly);if(d<(end?.3:1.2))return;
   if(s.q){const v=d/Math.max(1,e.timeStamp-lt),want=e.pointerType==='pen'&&e.pressure>0?12+88*e.pressure:clamp(105-v*38,22,100);lw+=(want-lw)*.3;s.q.push(Math.round(lw))}
   lx=nx;ly=ny;lt=e.timeStamp;s.p.push(nx,ny)}
-function commit(){const s=live;live=null;if(!s)return;const n=s.q?.length||0;if(n>4)for(let i=1;i<=3;i++)s.q[n-i]=Math.round(s.q[n-i]*[.25,.5,.8][i-1]);delete s.ox;delete s.oy;
-  const o=dec(enc(s));edit([],[alloc(o)]);if(!dirty&&same(baseCam,cam)){view(bg);const p=plan(o,cam);if(p)paint(bg,p)}else dirty=true;ask()}
+function commit(){const s=live;live=null;if(!s)return;const n=s.q?.length||0;if(n>4)for(let i=1;i<=3;i++)s.q[n-i]=Math.round(s.q[n-i]*[.25,.5,.8][i-1]);for(const k of['ox','oy','ex','ey','far'])delete s[k];
+  const o=dec(enc(s));edit([],[alloc(o)]);if(!o.er)used(o.c);if(!dirty&&same(baseCam,cam)){view(bg);const p=plan(o,cam);if(p)paint(bg,p)}else dirty=true;ask()}
 const two=()=>{const[a,b]=[...ptr.values()];return{x:(a[0]+b[0])/2,y:(a[1]+b[1])/2,d:Math.max(20,Math.hypot(a[0]-b[0],a[1]-b[1])),a:Math.atan2(b[1]-a[1],b[0]-a[0])}};let pinch=null,tw=null,hs=null,tp=null;
 // 一本指での選択：タップ＝選ぶ、枠の中＝移動、角の丸＝拡大と回転、それ以外＝囲む
 function selDown(x,y){tp={x,y,m:0};const u=x-W/2,v=y-H/2,b=sel.size&&bounds(),c=b&&corner();mode='tap';
@@ -392,11 +442,11 @@ function selUp(ok){if(mode==='drag'||mode==='handle')drop1();
   selUi();ask()}
 cv.onpointerdown=e=>{e.preventDefault();cv.focus({preventScroll:true});cancelAnimationFrame(fly);fly=0;const open=!$('pMag').hidden||!$('pWorks').hidden;pop();if(document.activeElement===$('nm'))$('nm').blur();
   try{cv.setPointerCapture(e.pointerId)}catch{}
-  if(e.pointerType==='pen'){if(!pen){pen=true;toast('ペンで描き、指で動かせます')}ptr.clear();mode=''}else if(pen&&mode==='draw')return;
+  if(e.pointerType==='pen'){if(!pen){pen=true;toast('ペンで描き、指で動かせます')}ptr.clear();mode=''}else if(mode==='draw'&&live&&(pen||live.far>24))return; // 描いている途中に触れた手のひらや別の指は無視
   ptr.set(e.pointerId,xy(e));
   if(ptr.size===1){if(picking){picking=false;frame();const[x,y]=xy(e),d=g.getImageData(clamp(Math.round(x*dpr),0,cv.width-1),clamp(Math.round(y*dpr),0,cv.height-1),1,1).data,al=d[3]/255,h=[0,1,2].map(i=>Math.round(d[i]*al+255*(1-al)).toString(16).padStart(2,'0')).join('');setColor('#'+h);mode='none';return}
     if(open&&e.pointerType!=='pen'){mode='pan';return}
-    if(space||e.button===1||e.button===2||pen&&e.pointerType==='touch'&&tool!=='select')mode='pan';else if(tool==='select')selDown(...xy(e));else{mode='draw';begin(e)}}
+    if(tool==='hand'||space||e.button===1||e.button===2||pen&&e.pointerType==='touch'&&tool!=='select')mode='pan';else if(tool==='select')selDown(...xy(e));else{mode='draw';begin(e)}}
   else if(ptr.size===2){live=null;startTwo();tap={t:e.timeStamp,m:0};ask()}};
 cv.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o)return;const n=xy(e);ptr.set(e.pointerId,n);
   if(mode==='draw'&&live){const l=e.getCoalescedEvents?.()||[];for(const v of l.length?l:[e])extend(v);ask()}
@@ -409,13 +459,13 @@ cv.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o)return;const n=xy(e);ptr
   else if(tp&&['tap','drag','handle','lasso'].includes(mode))selMove(...n)};
 function startTwo(){if(G)drop1();lasso=null;pinch=two();tw={s:0,r:cam.r};mode='pinch';if(tool==='select'&&sel.size){mode='xform';grab(at(pinch.x,pinch.y));hs={d:pinch.d}}}
 const up=e=>{if(!ptr.delete(e.pointerId))return;if((mode==='pinch'||mode==='xform')&&ptr.size>=2){startTwo();tap.m=99;return}
-  if(mode==='draw'&&live){if(e.type==='pointerup'){extend(e,true);commit()}else{live=null;ask()}}
+  if(mode==='draw'&&live){if(e.type==='pointerup'){extend(e,1);commit()}else if(live.far>3){extend(e,2);commit()}else{live=null;ask()}}
   if(['tap','drag','handle','lasso'].includes(mode)){selUp(e.type==='pointerup');mode='none'}
   const two2=mode==='pinch'||mode==='xform';if(mode==='xform')drop1();
   if(two2&&tap&&e.type==='pointerup'&&tap.m<8&&e.timeStamp-tap.t<300&&undos.length){undo();toast('取り消しました')}tap=null;
   if(two2)mode=ptr.size?mode==='xform'?'none':'pan':'';if(!ptr.size)mode=''};
 cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=up;cv.oncontextmenu=e=>e.preventDefault();
-cv.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(fly);fly=0;if(live)return;const[x,y]=xy(e),d=e.deltaY*(e.deltaMode?30:1);if(e.altKey)setR(wrap(cam.r+d*.004),x-W/2,y-H/2);else zoomAt(cam,...rot(x-W/2,y-H/2),clamp(-d*(e.ctrlKey?.014:.004),-1,1));$('hint').hidden=true;camSoon();ask()},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(fly);fly=0;if(live)return;const[x,y]=xy(e),d=e.deltaY*(e.deltaMode?30:1);if(e.shiftKey&&!e.ctrlKey){const u=e.deltaMode?30:1;move(cam,...rot(e.deltaX*u,e.deltaY*u))}else if(e.altKey)setR(wrap(cam.r+d*.004),x-W/2,y-H/2);else zoomAt(cam,...rot(x-W/2,y-H/2),clamp(-d*(e.ctrlKey?.014:.004),-1,1));$('hint').hidden=true;camSoon();ask()},{passive:false});
 // トラックパッドの二本指（Safari）。指で触れている時は上の処理に任せる
 let ge=null;for(const n of['gesturestart','gesturechange','gestureend'])document.addEventListener(n,e=>{e.preventDefault();if(ptr.size)return ge=null;const[x,y]=xy(e);
   if(n==='gesturestart'){cancelAnimationFrame(fly);fly=0;ge={k:1,r:cam.r};if(tool==='select'&&sel.size){if(G)drop1();grab(at(x,y));ge.sel=1}$('hint').hidden=true}
@@ -427,10 +477,10 @@ let ge=null;for(const n of['gesturestart','gesturechange','gestureend'])document
   b.onpointermove=e=>{if(!d)return;const v=e.clientX-d.x;if(Math.abs(v)>4)d.m=1;if(d.m){setR(snap(d.r+v*.012,.05),0,0);camSoon();ask()}};
   b.onpointerup=b.onpointercancel=()=>{if(d?.m)b.dataset.m=1;d=null};b.onclick=()=>{if(b.dataset.m){delete b.dataset.m;return}goTo({...cam,r:0})}}
 cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-addEventListener('keydown',e=>{if(e.target===$('nm'))return;const k=e.key.toLowerCase();if(k===' '&&e.target===cv){space=true;e.preventDefault()}
-  if((e.metaKey||e.ctrlKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(k==='escape'){pop();pickNone();ask()}else if(!e.metaKey&&!e.ctrlKey){const t={p:'pen',b:'brush',m:'marker',e:'eraser',v:'select'}[k];if(t)setTool(t);if((k==='delete'||k==='backspace')&&sel.size){e.preventDefault();rmSel()}
+addEventListener('keydown',e=>{if(e.target===$('nm'))return;const k=e.key.toLowerCase();if(k===' '&&e.target===cv){space=true;cursor();e.preventDefault()}
+  if((e.metaKey||e.ctrlKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(k==='escape'){pop();pickNone();ask()}else if(!e.metaKey&&!e.ctrlKey){const t={p:'pen',b:'brush',m:'marker',e:'eraser',v:'select',h:'hand'}[k];if(t)setTool(t);if((k==='delete'||k==='backspace')&&sel.size){e.preventDefault();rmSel()}
     if(k==='+'||k==='='||k==='-'){zoomAt(cam,0,0,k==='-'?-.5:.5);camSoon();ask()}}});
-addEventListener('keyup',e=>{if(e.key===' ')space=false});
+addEventListener('keyup',e=>{if(e.key===' '){space=false;cursor()}});
 
 /* ── 見本の絵：瞳 → 夜 → 海 → 宇宙 → 花畑 → 白紙 ── */
 let smp=null;function sample(){if(smp)return smp;const out=[];let n=0,ox=0n,oy=0n,Z=0;const E0=320;
