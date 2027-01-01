@@ -58,7 +58,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #ring.brush i{background:radial-gradient(circle,var(--c) 0,var(--c) 22%,transparent 72%);opacity:.55}#ring.brush.down i{opacity:0}
 #ring.brush{border-color:#1b1c2088}#ring.marker i{background:var(--c);opacity:var(--a)}#ring.marker.down i{opacity:0}
 #ring.eraser{border-style:dashed;border-width:2px}#ring.eraser i{background:#fff9}
-.bar{touch-action:manipulation}.pop{touch-action:pan-y;overscroll-behavior:contain;padding:12px;max-height:calc(100% - 90px);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.bar{touch-action:manipulation}.pop{touch-action:pan-y;overscroll-behavior:contain;padding:12px;max-height:calc(100% - 238px);overflow-y:auto;-webkit-overflow-scrolling:touch}
 #pCol{left:50%;transform:translateX(-50%);bottom:172px;width:min(440px,calc(100% - 20px));max-height:calc(100% - 236px)}
 #sv{position:relative;height:140px;margin-top:10px;border-radius:12px;border:1px solid #0003;touch-action:none;cursor:crosshair;background:linear-gradient(to top,#000,#0000) border-box,linear-gradient(to right,#fff,var(--h,red)) border-box}
 #sv:focus-visible{outline:3px solid #2b6fd6;outline-offset:1px}
@@ -82,6 +82,10 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #list{border-block:1px solid var(--line);margin:10px 0;padding:4px 0}#list div{display:flex}
 .wk{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.wk[aria-current=true]{font-weight:700;color:var(--hot)}
 .del{color:var(--sub);font-size:14px;white-space:nowrap}.del.sure{color:#fff;background:var(--hot)}
+#pOps{top:66px;left:10px;width:min(360px,calc(100% - 20px))}#pOps h2{font-size:18px;line-height:1.2;margin:2px 4px 8px}#pOps h3{font-size:13px;color:var(--sub);margin:14px 4px 2px;font-weight:500}
+#pOps label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:0 4px;border-bottom:1px solid var(--line);cursor:pointer}
+#pOps select{font:inherit;font-size:16px;color:inherit;min-height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 8px}#pOps select:focus-visible{outline:3px solid #2b6fd6;outline-offset:1px}
+#pOps input{width:24px;height:24px;accent-color:var(--hot);flex:none;margin:0 4px}#pOps .row{margin-top:12px}
 #st{font-size:13px;color:var(--sub);margin:10px 4px 0}.row+.row{margin-top:8px}
 #toast{left:50%;transform:translateX(-50%);top:70px;padding:8px 16px;background:var(--ink);color:#fff;pointer-events:none;max-width:calc(100% - 32px)}
 </style>
@@ -94,8 +98,23 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 <div id="pWorks" class="bar pop" hidden><h1>無限キャンバス</h1><label for="nm">この作品の名前</label><input id="nm" maxlength="40" autocomplete="off">
  <button id="nw" class="go" style="width:100%">新しい白紙</button><div id="list"></div>
  <div class="row"><button id="png">画像で保存</button><button id="exp">作品を書き出す</button></div>
- <div class="row"><button id="imp">書き出した作品を読み込む</button></div><input id="fi" type="file" accept=".json,application/json" hidden>
+ <div class="row"><button id="imp">書き出した作品を読み込む</button></div>
+ <div class="row"><button id="ops">操作の設定</button></div><input id="fi" type="file" accept=".json,application/json" hidden>
  <p id="st"></p></div>
+<div id="pOps" class="bar pop" hidden><h2>操作の設定</h2>
+ <h3>ホイール・トラックパッドの二本指スライド</h3>
+ <label>そのまま<select data-o="none"><option value="zoom">拡大縮小</option><option value="pan">移動</option><option value="turn">回転</option></select></label>
+ <label>Shiftを押しながら<select data-o="shift"><option value="zoom">拡大縮小</option><option value="pan">移動</option><option value="turn">回転</option></select></label>
+ <label>Option（Alt）を押しながら<select data-o="alt"><option value="zoom">拡大縮小</option><option value="pan">移動</option><option value="turn">回転</option></select></label>
+ <label>動く速さ<select data-o="speed"><option value="0.5">ゆっくり</option><option value="1">ふつう</option><option value="2">速い</option></select></label>
+ <label>移動の向きを逆にする<input type="checkbox" data-o="panRev"></label>
+ <label>拡大縮小の向きを逆にする<input type="checkbox" data-o="zoomRev"></label>
+ <h3>指での操作</h3>
+ <label>二本指をひねって紙を回す<input type="checkbox" data-o="turn"></label>
+ <label>二本指で軽くタップして取り消す<input type="checkbox" data-o="tap"></label>
+ <h3>回転</h3>
+ <label>まっすぐの近くで吸い付く<input type="checkbox" data-o="snap"></label>
+ <div class="row"><button id="opReset">最初の設定に戻す</button><button id="opDone" class="go">完了</button></div></div>
 <div id="dock" class="bar"><div id="sz"><span>太さ</span><input id="size" type="range" min="0" max="100" aria-label="太さ"><output id="szv"></output></div>
  <div id="oz"><span>透明度</span><input id="op" type="range" min="0" max="95" aria-label="透明度"><output id="opv"></output></div>
  <div id="tools">
@@ -128,7 +147,10 @@ function zoomAt(c,sx,sy,dz){move(c,sx,sy);c.z+=dz;norm(c);return move(c,-sx,-sy)
 const copy=c=>({...c});
 let cam={x:0n,y:0n,e:52,z:0,r:0},hw=0,hh=0; // r = 紙の傾き（ラジアン）
 const rot=(x,y,a=-cam.r)=>{const c=Math.cos(a),s=Math.sin(a);return[x*c-y*s,x*s+y*c]}; // 画面のずれ → 紙の上のずれ
-const wrap=a=>a-2*Math.PI*Math.round(a/(2*Math.PI)),snap=(a,t)=>{const q=Math.PI/2,n=Math.round(a/q)*q;return Math.abs(a-n)<t?wrap(n):wrap(a)};
+// 操作の設定（端末ごとに保存）
+const O0={none:'zoom',shift:'pan',alt:'turn',speed:'1',panRev:false,zoomRev:false,turn:true,tap:true,snap:true},O={...O0};
+try{const v=JSON.parse(localStorage.getItem('mugen-ops'))||{};for(const k in O0)if(typeof v[k]===typeof O0[k])O[k]=v[k];for(const k of['none','shift','alt'])if(!['zoom','pan','turn'].includes(O[k]))O[k]=O0[k];if(!['0.5','1','2'].includes(O.speed))O.speed='1'}catch{}
+const wrap=a=>a-2*Math.PI*Math.round(a/(2*Math.PI)),snap=(a,t)=>{if(!O.snap)return wrap(a);const q=Math.PI/2,n=Math.round(a/q)*q;return Math.abs(a-n)<t?wrap(n):wrap(a)};
 const at=(x,y)=>move(copy(cam),...rot(x-W/2,y-H/2)); // 画面の点 → 紙の上の位置
 function setR(a,sx,sy){const u=rot(sx,sy);cam.r=a;const v=rot(sx,sy);move(cam,u[0]-v[0],u[1]-v[1])}
 const extent=()=>{const c=Math.abs(Math.cos(cam.r)),s=Math.abs(Math.sin(cam.r));hw=(W*c+H*s)/2;hh=(W*s+H*c)/2};
@@ -386,8 +408,12 @@ document.documentElement.addEventListener('pointerleave',()=>{ms=null;cursor()})
 $('size').oninput=e=>{sizing=true;T[tool].w=toPx(+e.target.value);ui();if(ms&&ms.b)ring(ms.x+'px',ms.y+'px');else ring('50%','45%');clearTimeout(ringT);ringT=setTimeout(()=>{ringT=0;sizing=false;cursor()},700)};
 $('op').oninput=e=>{if(tool==='select'){$('opv').textContent=e.target.value+'%';return}T[tool].a=(100-e.target.value)/100;ui()};$('op').onchange=e=>{if(tool==='select')paintSel({a:(100-e.target.value)/100})};
 $('pick').onclick=()=>{picking=true;pop();toast('拾いたい色に触れてください')};
-const pops=['pMag','pCol','pWorks'];function pop(id){for(const p of pops)$(p).hidden=p!==id||!$(p).hidden}
+const pops=['pMag','pCol','pWorks','pOps'];function pop(id){for(const p of pops)$(p).hidden=p!==id||!$(p).hidden}
 $('mag').onclick=()=>pop('pMag');$('swatch').onclick=()=>pop('pCol');$('bWorks').onclick=()=>{draw();pop('pWorks')};
+function opsUi(){for(const e of document.querySelectorAll('[data-o]'))if(e.type==='checkbox')e.checked=O[e.dataset.o];else e.value=O[e.dataset.o]}
+const opsSave=()=>{try{localStorage.setItem('mugen-ops',JSON.stringify(O))}catch{}opsUi()};
+$('pOps').onchange=e=>{const k=e.target.dataset.o;if(k){O[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;opsSave()}};
+$('ops').onclick=()=>{opsUi();pop('pOps');$('pOps').scrollTop=0};$('opDone').onclick=()=>pop();$('opReset').onclick=()=>{Object.assign(O,O0);opsSave();toast('最初の設定に戻しました')};
 $('undo').onclick=undo;$('redo').onclick=redo;
 $('mAll').onclick=()=>{pop();goTo(fit(strokes))};$('mLast').onclick=()=>{pop();const s=strokes.filter(s=>!s.er).pop();if(s)goTo(fit([s]))};
 $('mDive').onclick=()=>{pop();dive()};$('mOne').onclick=()=>{pop();goTo({...cam,z:0})};
@@ -440,7 +466,7 @@ function selUp(ok){if(mode==='drag'||mode==='handle')drop1();
   else if(mode==='lasso'){const l=lasso;lasso=null;if(ok&&l.length>4){sel=new Set(inLasso(l));if(!sel.size&&work.id==='sample'&&!chunks.size)toast('見本の絵は選べません。自分で描いた線を選べます')}}
   else if(mode==='tap'&&ok){const h=hit(tp.x,tp.y);sel=new Set(h.own?[h.own]:[]);if(h.other)toast('見本の絵は選べません。自分で描いた線を選べます')}
   selUi();ask()}
-cv.onpointerdown=e=>{e.preventDefault();cv.focus({preventScroll:true});cancelAnimationFrame(fly);fly=0;const open=!$('pMag').hidden||!$('pWorks').hidden;pop();if(document.activeElement===$('nm'))$('nm').blur();
+cv.onpointerdown=e=>{e.preventDefault();cv.focus({preventScroll:true});cancelAnimationFrame(fly);fly=0;const open=!$('pMag').hidden||!$('pWorks').hidden||!$('pOps').hidden;pop();if(document.activeElement===$('nm'))$('nm').blur();
   try{cv.setPointerCapture(e.pointerId)}catch{}
   if(e.pointerType==='pen'){if(!pen){pen=true;toast('ペンで描き、指で動かせます')}ptr.clear();mode=''}else if(mode==='draw'&&live&&(pen||live.far>24))return; // 描いている途中に触れた手のひらや別の指は無視
   ptr.set(e.pointerId,xy(e));
@@ -451,7 +477,7 @@ cv.onpointerdown=e=>{e.preventDefault();cv.focus({preventScroll:true});cancelAni
 cv.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o)return;const n=xy(e);ptr.set(e.pointerId,n);
   if(mode==='draw'&&live){const l=e.getCoalescedEvents?.()||[];for(const v of l.length?l:[e])extend(v);ask()}
   else if(mode==='pan'){if(ptr.size===1){move(cam,...rot(o[0]-n[0],o[1]-n[1]));camSoon();ask()}}
-  else if((mode==='pinch'||mode==='xform')&&ptr.size>=2){const p=two(),da=wrap(p.a-pinch.a);tap.m+=Math.hypot(p.x-pinch.x,p.y-pinch.y)+Math.abs(p.d-pinch.d)+Math.abs(da)*60;tw.s+=da;
+  else if((mode==='pinch'||mode==='xform')&&ptr.size>=2){const p=two(),da=wrap(p.a-pinch.a);tap.m+=Math.hypot(p.x-pinch.x,p.y-pinch.y)+Math.abs(p.d-pinch.d)+Math.abs(da)*60;if(mode==='xform'||O.turn)tw.s+=da;
     if(tap.m<8){pinch=p;return}
     if(mode==='xform'){if(G)apply(Math.max(.001,p.d/hs.d),snap(tw.s,.035),at(p.x,p.y));pinch=p;return}
     move(cam,...rot(pinch.x-p.x,pinch.y-p.y));zoomAt(cam,...rot(p.x-W/2,p.y-H/2),L2(p.d/pinch.d));setR(snap(tw.r+tw.s,.05),p.x-W/2,p.y-H/2);
@@ -462,22 +488,24 @@ const up=e=>{if(!ptr.delete(e.pointerId))return;if((mode==='pinch'||mode==='xfor
   if(mode==='draw'&&live){if(e.type==='pointerup'){extend(e,1);commit()}else if(live.far>3){extend(e,2);commit()}else{live=null;ask()}}
   if(['tap','drag','handle','lasso'].includes(mode)){selUp(e.type==='pointerup');mode='none'}
   const two2=mode==='pinch'||mode==='xform';if(mode==='xform')drop1();
-  if(two2&&tap&&e.type==='pointerup'&&tap.m<8&&e.timeStamp-tap.t<300&&undos.length){undo();toast('取り消しました')}tap=null;
+  if(two2&&tap&&e.type==='pointerup'&&tap.m<8&&e.timeStamp-tap.t<300&&O.tap&&undos.length){undo();toast('取り消しました')}tap=null;
   if(two2)mode=ptr.size?mode==='xform'?'none':'pan':'';if(!ptr.size)mode=''};
 cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=up;cv.oncontextmenu=e=>e.preventDefault();
-cv.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(fly);fly=0;if(live)return;const[x,y]=xy(e),d=e.deltaY*(e.deltaMode?30:1);if(e.shiftKey&&!e.ctrlKey){const u=e.deltaMode?30:1;move(cam,...rot(e.deltaX*u,e.deltaY*u))}else if(e.altKey)setR(wrap(cam.r+d*.004),x-W/2,y-H/2);else zoomAt(cam,...rot(x-W/2,y-H/2),clamp(-d*(e.ctrlKey?.014:.004),-1,1));$('hint').hidden=true;camSoon();ask()},{passive:false});
+cv.addEventListener('wheel',e=>{e.preventDefault();cancelAnimationFrame(fly);fly=0;if(live)return;const[x,y]=xy(e),u=(e.deltaMode?30:1)*O.speed,d=(e.deltaY||e.deltaX)*u,k=e.ctrlKey?'pinch':O[e.shiftKey?'shift':e.altKey?'alt':'none'];
+  if(k==='pan'){const v=O.panRev?u:-u;move(cam,...rot(e.deltaX*v,e.deltaY*v))}else if(k==='turn')setR(wrap(cam.r+d*.004),x-W/2,y-H/2);
+  else zoomAt(cam,...rot(x-W/2,y-H/2),k==='pinch'?clamp(-e.deltaY*.014,-1,1):clamp(-d*(O.zoomRev?-.004:.004),-1,1));$('hint').hidden=true;camSoon();ask()},{passive:false});
 // トラックパッドの二本指（Safari）。指で触れている時は上の処理に任せる
 let ge=null;for(const n of['gesturestart','gesturechange','gestureend'])document.addEventListener(n,e=>{e.preventDefault();if(ptr.size)return ge=null;const[x,y]=xy(e);
   if(n==='gesturestart'){cancelAnimationFrame(fly);fly=0;ge={k:1,r:cam.r};if(tool==='select'&&sel.size){if(G)drop1();grab(at(x,y));ge.sel=1}$('hint').hidden=true}
   else if(!ge)return;
   else if(n==='gestureend'){if(ge.sel)drop1();ge=null;camSoon()}
-  else{const a=(e.rotation||0)*Math.PI/180,k=e.scale||1;if(ge.sel){if(G)apply(k,snap(a,.035),G.Q)}else{zoomAt(cam,...rot(x-W/2,y-H/2),L2(k/ge.k));ge.k=k;setR(snap(ge.r+a,.05),x-W/2,y-H/2);ask()}}},{passive:false});
+  else{const a=ge.sel||O.turn?(e.rotation||0)*Math.PI/180:0,k=e.scale||1;if(ge.sel){if(G)apply(k,snap(a,.035),G.Q)}else{zoomAt(cam,...rot(x-W/2,y-H/2),L2(k/ge.k));ge.k=k;setR(snap(ge.r+a,.05),x-W/2,y-H/2);ask()}}},{passive:false});
 // 針：左右になぞると回り、押すとまっすぐに戻る
 {const b=$('lvl');let d=null;b.onpointerdown=e=>{cancelAnimationFrame(fly);fly=0;b.setPointerCapture(e.pointerId);d={x:e.clientX,r:cam.r,m:0}};
   b.onpointermove=e=>{if(!d)return;const v=e.clientX-d.x;if(Math.abs(v)>4)d.m=1;if(d.m){setR(snap(d.r+v*.012,.05),0,0);camSoon();ask()}};
   b.onpointerup=b.onpointercancel=()=>{if(d?.m)b.dataset.m=1;d=null};b.onclick=()=>{if(b.dataset.m){delete b.dataset.m;return}goTo({...cam,r:0})}}
 cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});cv.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
-addEventListener('keydown',e=>{if(e.target===$('nm'))return;const k=e.key.toLowerCase();if(k===' '&&e.target===cv){space=true;cursor();e.preventDefault()}
+addEventListener('keydown',e=>{if(e.target===$('nm')||e.target.tagName==='SELECT')return;const k=e.key.toLowerCase();if(k===' '&&e.target===cv){space=true;cursor();e.preventDefault()}
   if((e.metaKey||e.ctrlKey)&&k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(k==='escape'){pop();pickNone();ask()}else if(!e.metaKey&&!e.ctrlKey){const t={p:'pen',b:'brush',m:'marker',e:'eraser',v:'select',h:'hand'}[k];if(t)setTool(t);if((k==='delete'||k==='backspace')&&sel.size){e.preventDefault();rmSel()}
     if(k==='+'||k==='='||k==='-'){zoomAt(cam,0,0,k==='-'?-.5:.5);camSoon();ask()}}});
 addEventListener('keyup',e=>{if(e.key===' '){space=false;cursor()}});
