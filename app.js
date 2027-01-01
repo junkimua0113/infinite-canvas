@@ -300,7 +300,7 @@ document.documentElement.addEventListener('pointerleave',()=>{ms=null;cursor()})
 $('size').oninput=e=>{sizing=true;T[tool].w=toPx(+e.target.value);ui();if(ms&&ms.b)ring(ms.x+'px',ms.y+'px');else ring('50%','45%');clearTimeout(ringT);ringT=setTimeout(()=>{ringT=0;sizing=false;cursor()},700)};
 $('op').oninput=e=>{if(tool==='select'){$('opv').textContent=e.target.value+'%';return}T[tool].a=(100-e.target.value)/100;ui()};$('op').onchange=e=>{if(tool==='select')paintSel({a:(100-e.target.value)/100})};
 $('pick').onclick=()=>{picking=true;pop();toast('拾いたい色に触れてください')};
-const pops=['pMag','pCol','pWorks','pOps','pLay'];function pop(id){for(const p of pops)$(p).hidden=p!==id||!$(p).hidden}
+const pops=['pMag','pCol','pWorks','pOps','pLay','pSave'];function pop(id){for(const p of pops)$(p).hidden=p!==id||!$(p).hidden}
 $('mag').onclick=()=>pop('pMag');$('swatch').onclick=()=>pop('pCol');$('bWorks').onclick=()=>{draw();pop('pWorks')};
 const ic=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`,EYE='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6';
 function drawLay(){const box=$('lays');box.textContent='';$('addLay').disabled=LS.length>=20;const n=[...sel].filter(s=>s.l!==act).length;$('mvSel').hidden=!n;
@@ -338,11 +338,23 @@ async function remove(w){works=works.filter(x=>x!==w);for(const k of[...queue.ke
   if(w.id===work.id)await open(works[0]||{id:'sample',name:'見本：瞳の奥'});draw()}
 $('nw').onclick=()=>fresh();$('nm').onchange=e=>{work.name=e.target.value.trim()||'無題';touch();draw()};
 let dl=null;
-async function save(filename,data){if(!dl&&!self.claude?.use){const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([data]));l.download=filename;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9000);return}
-  if(!dl)return toast('この画面では書き出せません。claude.aiで開いてください');try{await dl.save({filename,data});toast('書き出しました')}catch(e){if(e?.code!=='declined')toast('書き出せませんでした。もう一度お試しください')}}
-const fname=()=>(work.name||'無題').replace(/[^\p{L}\p{N} _-]/gu,'');
-$('png').onclick=()=>{frame();const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const k=c.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,c.width,c.height);k.drawImage(base,0,0);c.toBlob(b=>save(fname()+'.png',b))};
-$('exp').onclick=()=>save(fname()+'.json',JSON.stringify({app:'mugen-canvas',v:1,name:work.name,layers:LS,strokes:strokes.map(s=>s.j||(s.j=enc(s)))}));
+// 保存：使える方法は環境で違う。claude＝claude.aiの保存、pick＝場所を選ぶ窓、share＝iPhone・iPadの共有メニュー、link＝ふつうのダウンロード
+const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.userAgent)&&navigator.maxTouchPoints>1;let job=null;
+function way(f){if(self.claude?.use)return'claude';if(self.showSaveFilePicker&&self.top===self)return'pick';try{if(ios&&navigator.canShare?.({files:[f]}))return'share'}catch{}return'link'}
+const NOTE={claude:'保存先は、ブラウザのダウンロード設定に従います。',pick:'次の画面で、保存するフォルダを選べます。',share:'次のメニューで「“ファイル”に保存」を選ぶと、フォルダを選べます。',link:'保存先は、ブラウザのダウンロード設定に従います。'};
+function askSave(title,ext,blob){const w=way(new File([blob],'a'+ext,{type:blob.type}));job={ext,blob,w};$('sfTitle').textContent=title;$('sfExt').textContent=ext;$('sfName').value=fname()||'無題';$('sfNote').textContent=NOTE[w];$('sfGo').textContent=w==='pick'||w==='share'?'場所を選ぶ':'保存する';pop('pSave');if(!ios){$('sfName').focus();$('sfName').select()}}
+const fname=(v=work.name)=>(v||'').replace(/[^\p{L}\p{N}\p{M} ._()（）・ー-]/gu,'').replace(/^[. ]+|[. ]+$/g,'');
+async function doSave(){if(!job)return;const{ext,blob,w}=job;let n=fname($('sfName').value);if(n.toLowerCase().endsWith(ext))n=fname(n.slice(0,-ext.length));if(!n){$('sfName').focus();return toast('ファイルの名前を入れてください')}n+=ext;
+  const link=()=>{const l=document.createElement('a');l.href=URL.createObjectURL(blob);l.download=n;l.click();setTimeout(()=>URL.revokeObjectURL(l.href),9000)};
+  try{if(w==='claude'){if(!dl)return toast('この画面では保存できません。claude.aiで開いてください');await dl.save({filename:n,data:ext==='.json'?await blob.text():blob})}
+    else if(w==='pick'){const h=await showSaveFilePicker({id:'mugen',suggestedName:n,types:[{description:ext==='.png'?'PNG画像':'無限キャンバスの作品',accept:{[blob.type]:[ext]}}]}),o=await h.createWritable();await o.write(blob);await o.close();n=h.name}
+    else if(w==='share')await navigator.share({files:[new File([blob],n,{type:blob.type})]});
+    else link();
+    job=null;$('pSave').hidden=true;toast(w==='share'?'共有メニューに渡しました':`「${n}」を保存しました`)}
+  catch(e){if(e?.name==='AbortError'||e?.code==='declined')return;toast('保存できませんでした。もう一度お試しください')}}
+$('sfGo').onclick=doSave;$('sfNo').onclick=()=>{job=null;pop()};$('sfName').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();doSave()}else if(e.key==='Escape'&&!e.isComposing){job=null;pop()}};
+$('png').onclick=()=>{frame();const c=document.createElement('canvas');c.width=cv.width;c.height=cv.height;const k=c.getContext('2d');k.fillStyle='#fff';k.fillRect(0,0,c.width,c.height);k.drawImage(base,0,0);c.toBlob(b=>b?askSave('画像で保存','.png',b):toast('画像を作れませんでした'),'image/png')};
+$('exp').onclick=()=>askSave('作品を書き出す','.json',new Blob([JSON.stringify({app:'mugen-canvas',v:1,name:work.name,layers:LS,strokes:strokes.map(s=>s.j||(s.j=enc(s)))})],{type:'application/json'}));
 $('imp').onclick=()=>$('fi').click();
 $('fi').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o,l;try{o=JSON.parse(await f.text());if(o.app!=='mugen-canvas')throw 0;l=decAll(o.strokes)}catch{return toast('この作品ファイルは読み込めませんでした')}
   await fresh(String(o.name||'読み込んだ作品').slice(0,40));work.ls=cleanLS(o.layers);let c=null;
@@ -373,7 +385,7 @@ function selUp(ok){if(mode==='drag'||mode==='handle')drop1();
   else if(mode==='lasso'){const l=lasso;lasso=null;if(ok&&l.length>4){sel=new Set(inLasso(l));if(!sel.size&&work.id==='sample'&&!chunks.size)toast('見本の絵は選べません。自分で描いた線を選べます')}}
   else if(mode==='tap'&&ok){const h=hit(tp.x,tp.y);sel=new Set(h.own?[h.own]:[]);if(h.other)toast('見本の絵は選べません。自分で描いた線を選べます')}
   selUi();ask()}
-cv.onpointerdown=e=>{e.preventDefault();cv.focus({preventScroll:true});cancelAnimationFrame(fly);fly=0;const open=!$('pMag').hidden||!$('pWorks').hidden||!$('pOps').hidden||!$('pLay').hidden;pop();if(document.activeElement===$('nm'))$('nm').blur();
+cv.onpointerdown=e=>{e.preventDefault();cv.focus({preventScroll:true});cancelAnimationFrame(fly);fly=0;const open=!$('pMag').hidden||!$('pWorks').hidden||!$('pOps').hidden||!$('pLay').hidden||!$('pSave').hidden;pop();if(document.activeElement===$('nm'))$('nm').blur();
   try{cv.setPointerCapture(e.pointerId)}catch{}
   if(e.pointerType==='pen'){if(!pen){pen=true;toast('ペンで描き、指で動かせます')}ptr.clear();mode=''}else if(mode==='draw'&&live&&(pen||live.far>24))return; // 描いている途中に触れた手のひらや別の指は無視
   ptr.set(e.pointerId,xy(e));
