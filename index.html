@@ -90,6 +90,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #lays{border-block:1px solid var(--line);margin-bottom:10px}#lays>div{display:flex;align-items:center;border-radius:10px}#lays>div+div{border-top:1px solid var(--line)}#lays .on{background:#fdeae7}
 #lays button{padding:0;min-width:36px}#lays .th{flex:none;padding:4px;min-width:0;border-radius:8px}#lays canvas{position:static;display:block;width:auto;height:auto;border:1px solid #c9cbd1;border-radius:6px;background:#fff;touch-action:manipulation;cursor:pointer}#lays .on canvas{border:2px solid var(--hot)}#lays .nm{flex:1;text-align:left;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lays svg{width:20px;height:20px}
 #lays input{flex:1;height:38px;font-size:16px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:0 6px;background:#fff;user-select:text;-webkit-user-select:text}#lays .off{color:#9a9ca3}#mvSel{margin-top:8px;width:100%;border:1px solid var(--line)}
+#pSave{top:66px;left:10px;width:min(360px,calc(100% - 20px))}#pSave h2{font-size:18px;line-height:1.2;margin:2px 4px 8px}#pSave label{font-size:13px;color:var(--sub);margin-left:4px}
+#sfRow{display:flex;align-items:center;gap:6px;margin:2px 0 8px}#sfName{flex:1;height:44px;font-size:16px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:#fff;user-select:text;-webkit-user-select:text}#sfExt{color:var(--sub)}#sfNote{font-size:13px;color:var(--sub);margin:0 4px 12px}
 #st{font-size:13px;color:var(--sub);margin:10px 4px 0}.row+.row{margin-top:8px}
 #toast{left:50%;transform:translateX(-50%);top:70px;padding:8px 16px;background:var(--ink);color:#fff;pointer-events:none;max-width:calc(100% - 32px)}
 </style>
@@ -106,6 +108,8 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
  <div class="row"><button id="ops">操作の設定</button></div><input id="fi" type="file" accept=".json,application/json" hidden>
  <p id="st"></p></div>
 <div id="pLay" class="bar pop" hidden><h2>レイヤー</h2><div id="lays"></div><button id="addLay" class="go" style="width:100%">新しいレイヤー</button><button id="mvSel" hidden>選んだ線をこのレイヤーへ移す</button></div>
+<div id="pSave" class="bar pop" hidden><h2 id="sfTitle"></h2><label for="sfName">ファイルの名前</label><div id="sfRow"><input id="sfName" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"><span id="sfExt"></span></div><p id="sfNote"></p>
+ <div class="row"><button id="sfNo">やめる</button><button id="sfGo" class="go"></button></div></div>
 <div id="pOps" class="bar pop" hidden><h2>操作の設定</h2>
  <h3>ホイール・トラックパッドの二本指スライド</h3>
  <label>そのまま<select data-o="none"><option value="zoom">拡大縮小</option><option value="pan">移動</option><option value="turn">回転</option></select></label>
@@ -132,4 +136,4 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
  <button id="swatch" aria-label="色を選ぶ"><i></i></button></div></div>
 <div id="toast" class="bar" role="status" hidden></div>
 
-<script src="app.js?v=20270101-1"></script></body></html>
+<script src="app.js?v=20270101-2"></script></body></html>
