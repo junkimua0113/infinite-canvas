@@ -59,14 +59,15 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #ring.brush{border-color:#1b1c2088}#ring.marker i{background:var(--c);opacity:var(--a)}#ring.marker.down i{opacity:0}
 #ring.eraser{border-style:dashed;border-width:2px}#ring.eraser i{background:#fff9}
 .bar{touch-action:manipulation}.pop{touch-action:pan-y;overscroll-behavior:contain;padding:12px;max-height:calc(100% - 238px);overflow-y:auto;-webkit-overflow-scrolling:touch}
-#pCol{left:50%;transform:translateX(-50%);bottom:172px;width:min(440px,calc(100% - 20px));max-height:calc(100% - 236px)}
-#sv{position:relative;height:140px;margin-top:10px;border-radius:12px;border:1px solid #0003;touch-action:none;cursor:crosshair;background:linear-gradient(to top,#000,#0000) border-box,linear-gradient(to right,#fff,var(--h,red)) border-box}
+#pCol{left:50%;transform:translateX(-50%);bottom:12px;z-index:3;width:min(440px,calc(100% - 20px));max-height:calc(100% - 78px)}
+@media (min-height:860px){#pCol{bottom:172px;max-height:calc(100% - 238px)}}
+#sv{position:relative;height:clamp(150px,calc(100vh - 420px),210px);height:clamp(150px,calc(100dvh - 420px),210px);margin-top:10px;border-radius:12px;border:1px solid #0003;touch-action:none;cursor:crosshair;background:linear-gradient(to top,#000,#0000) border-box,linear-gradient(to right,#fff,var(--h,red)) border-box}
 #sv:focus-visible{outline:3px solid #2b6fd6;outline-offset:1px}
-#sv i{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink);pointer-events:none}
-#hue::-webkit-slider-runnable-track{height:16px;border-radius:8px;background:linear-gradient(to right,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
-#hue::-moz-range-track{height:16px;border-radius:8px;background:linear-gradient(to right,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
-#hue::-webkit-slider-thumb{margin-top:-5px}
-#now{width:30px;height:30px;border-radius:50%;border:1px solid #0003;flex:none}
+#sv i{position:absolute;width:36px;height:36px;margin:-18px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink);pointer-events:none}
+#hue{height:52px}#hue::-webkit-slider-runnable-track{height:24px;border-radius:12px;background:linear-gradient(to right,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
+#hue::-moz-range-track{height:24px;border-radius:12px;background:linear-gradient(to right,red,#ff0,#0f0,#0ff,#00f,#f0f,red)}
+#hue::-webkit-slider-thumb{width:36px;height:36px;margin-top:-6px;background:var(--hc,red);border-width:4px}#hue::-moz-range-thumb{width:32px;height:32px;background:var(--hc,red);border-width:4px}#colOk{flex:none;padding:0 16px}
+#now{width:44px;height:44px;border-radius:50%;border:1px solid #0003;flex:none}
 #sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px}
 #top5{gap:6px;margin-bottom:6px;padding-bottom:8px;border-bottom:1px solid var(--line)}#top5 span{font-size:13px;color:var(--sub);white-space:nowrap}#top5>button{flex:none;font-size:14px;padding:0 10px}
 #rec{flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}#rec button:disabled{opacity:1}#rec button:disabled i{border:1.5px dashed #b9bcc4}
@@ -86,7 +87,7 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #pOps label{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:0 4px;border-bottom:1px solid var(--line);cursor:pointer}
 #pOps select{font:inherit;font-size:16px;color:inherit;min-height:38px;border:1px solid var(--line);border-radius:10px;background:#fff;padding:0 8px}#pOps select:focus-visible{outline:3px solid #2b6fd6;outline-offset:1px}
 #pOps input{width:24px;height:24px;accent-color:var(--hot);flex:none;margin:0 4px}#pOps .row{margin-top:12px}
-#pLay{top:66px;left:10px;width:min(360px,calc(100% - 20px))}#pLay h2{font-size:18px;line-height:1.2;margin:2px 4px 8px}
+#pLay{top:66px;left:10px;width:min(360px,calc(100% - 20px))}#layCtl{margin-bottom:8px;font-size:14px}#layCtl button[aria-pressed=true]{background:var(--ink);color:#fff}#lopv{width:40px;text-align:right;color:var(--sub)}#lays .lk{width:16px;height:16px;display:inline-block;vertical-align:-2px;margin:0 4px 0 0}#pLay h2{font-size:18px;line-height:1.2;margin:2px 4px 8px}
 #lays{border-block:1px solid var(--line);margin-bottom:10px}#lays>div{display:flex;align-items:center;border-radius:10px}#lays>div+div{border-top:1px solid var(--line)}#lays .on{background:#fdeae7}
 #lays button{padding:0;min-width:36px}#lays .th{flex:none;padding:4px;min-width:0;border-radius:8px}#lays canvas{position:static;display:block;width:auto;height:auto;border:1px solid #c9cbd1;border-radius:6px;background:#fff;touch-action:manipulation;cursor:pointer}#lays .on canvas{border:2px solid var(--hot)}#lays .nm{flex:1;text-align:left;padding:0 6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#lays svg{width:20px;height:20px}
 #lays input{flex:1;height:38px;font-size:16px;font-weight:700;border:1px solid var(--line);border-radius:10px;padding:0 6px;background:#fff;user-select:text;-webkit-user-select:text}#lays .off{color:#9a9ca3}#mvSel{margin-top:8px;width:100%;border:1px solid var(--line)}
@@ -96,21 +97,24 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
 #toast{left:50%;transform:translateX(-50%);top:70px;padding:8px 16px;background:var(--ink);color:#fff;pointer-events:none;max-width:calc(100% - 32px)}
 </style>
 <div id="ring" hidden><i></i></div>
-<div id="selbar" class="bar" hidden><p id="selmsg"></p><div><button id="dup">複製</button><button id="front">最前面</button><button id="rm">削除</button><button id="done" class="go">完了</button></div></div>
+<div id="selbar" class="bar" hidden><p id="selmsg"></p><div><button id="dup">複製</button><button id="front">最前面</button><button id="grp">まとめる</button><button id="rm">削除</button><button id="done" class="go">完了</button></div></div>
 <div id="pMag" class="bar pop" hidden><button id="mAll">絵の全体を見る</button><button id="mLast">最後に描いた場所へ</button><button id="mDive">いちばん奥まで潜る</button><button id="mOne">今の場所のまま1倍に戻す</button></div>
 <div id="pCol" class="bar pop" hidden><div class="row" id="top5"><span>最近</span><div id="rec" role="group" aria-label="最近使った色"></div><button id="pick" aria-label="スポイト：画面から色を拾う">スポイト</button></div><div id="sw"></div>
  <div id="sv" tabindex="0" role="application" aria-label="色の鮮やかさと明るさ。なぞるか矢印キーで選ぶ"><i></i></div>
- <div class="row"><i id="now"></i><input id="hue" type="range" min="0" max="359" aria-label="色あい"></div></div>
+ <div class="row"><i id="now"></i><input id="hue" type="range" min="0" max="359" aria-label="色あい"><button id="colOk" class="go">完了</button></div></div>
 <div id="pWorks" class="bar pop" hidden><h1>無限キャンバス</h1><label for="nm">この作品の名前</label><input id="nm" maxlength="40" autocomplete="off">
  <button id="nw" class="go" style="width:100%">新しい白紙</button><div id="list"></div>
  <div class="row"><button id="png">画像で保存</button><button id="exp">作品を書き出す</button></div>
  <div class="row"><button id="imp">書き出した作品を読み込む</button></div>
  <div class="row"><button id="ops">操作の設定</button></div><input id="fi" type="file" accept=".json,application/json" hidden>
  <p id="st"></p></div>
-<div id="pLay" class="bar pop" hidden><h2>レイヤー</h2><div id="lays"></div><button id="addLay" class="go" style="width:100%">新しいレイヤー</button><button id="mvSel" hidden>選んだ線をこのレイヤーへ移す</button></div>
+<div id="pLay" class="bar pop" hidden><h2>レイヤー</h2><div id="lays"></div><div id="layCtl"><div class="row"><button id="lkLay">ロック</button><button id="soLay">これだけ表示</button></div><div class="row"><span>レイヤーの透明度</span><input id="lop" type="range" min="0" max="95" aria-label="レイヤーの透明度"><output id="lopv"></output></div></div><button id="addLay" class="go" style="width:100%">新しいレイヤー</button><button id="mvSel" hidden>選んだ線をこのレイヤーへ移す</button></div>
 <div id="pSave" class="bar pop" hidden><h2 id="sfTitle"></h2><label for="sfName">ファイルの名前</label><div id="sfRow"><input id="sfName" type="text" maxlength="60" autocomplete="off" enterkeyhint="done"><span id="sfExt"></span></div><p id="sfNote"></p>
  <div class="row"><button id="sfNo">やめる</button><button id="sfGo" class="go"></button></div></div>
 <div id="pOps" class="bar pop" hidden><h2>操作の設定</h2>
+ <h3>描くとき</h3>
+ <label>手ぶれ補正<select data-o="smooth"><option value="0">なし</option><option value="1">弱</option><option value="2">中</option><option value="3">強</option></select></label>
+ <label>引いて止めると、直線・円・四角に整える<input type="checkbox" data-o="shape"></label>
  <h3>ホイール・トラックパッドの二本指スライド</h3>
  <label>そのまま<select data-o="none"><option value="zoom">拡大縮小</option><option value="pan">移動</option><option value="turn">回転</option></select></label>
  <label>Shiftを押しながら<select data-o="shift"><option value="zoom">拡大縮小</option><option value="pan">移動</option><option value="turn">回転</option></select></label>
@@ -136,4 +140,5 @@ input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;bac
  <button id="swatch" aria-label="色を選ぶ"><i></i></button></div></div>
 <div id="toast" class="bar" role="status" hidden></div>
 
-<script src="app.js?v=20270101-2"></script></body></html>
+<script src="app.js?v=20270102-1"></script>
+<script>if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script></body></html>
